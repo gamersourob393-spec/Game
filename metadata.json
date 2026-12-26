@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Play",
+  "description": "Neon gaming hub with live game catalog, friends, real-time chat, player profiles, and an integrated admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

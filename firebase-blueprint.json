@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "Game": {
+      "title": "Game",
+      "description": "A catalog game entry managed from the admin panel.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "genre": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "releaseType": { "type": "string", "enum": ["new", "old"] },
+        "rating": { "type": "number" },
+        "sizeLabel": { "type": "string", "maxLength": 32 },
+        "version": { "type": "string", "maxLength": 32 },
+        "developer": { "type": "string", "maxLength": 80 },
+        "downloads": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "downloadUrl": { "type": "string", "maxLength": 600 },
+        "featured": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "genre", "releaseType", "rating", "imageUrl", "downloadUrl", "createdBy", "createdAt", "updatedAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public gaming profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "uniqueId": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "bio": { "type": "string", "maxLength": 240 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "online": { "type": "boolean" },
+        "coins": { "type": "number" },
+        "gamesCount": { "type": "number" },
+        "friendsCount": { "type": "number" },
+        "achievements": { "type": "array" },
+        "blocked": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "uniqueId", "online", "coins", "blocked", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-isolated PII record containing user email.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "CollectionEntry": {
+      "title": "CollectionEntry",
+      "description": "Game saved or installed by a player.",
+      "type": "object",
+      "properties": {
+        "gameId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "genre": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "installedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gameId", "title", "installedAt"]
+    },
+    "FriendEntry": {
+      "title": "FriendEntry",
+      "description": "Confirmed friend entry under a user profile.",
+      "type": "object",
+      "properties": {
+        "friendUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "uniqueId": { "type": "string", "maxLength": 24 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendUid", "username", "addedAt"]
+    },
+    "BlockEntry": {
+      "title": "BlockEntry",
+      "description": "Blocked user record owned by the blocking player.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Pending, accepted, or rejected friend request.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fromUniqueId": { "type": "string", "maxLength": 24 },
+        "fromPhoto": { "type": "string", "maxLength": 600 },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "toUniqueId": { "type": "string", "maxLength": 24 },
+        "toPhoto": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromName", "toUid", "toName", "status", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Two-player direct chat thread.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message inside a direct chat thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "text": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["text", "image", "emoji"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "type", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report submitted by a player.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reportedUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 260 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUid", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Public hero banner and update notice configuration managed by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "badgeText": { "type": "string", "maxLength": 32 },
+        "ctaLabel": { "type": "string", "maxLength": 32 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "downloadUrl": { "type": "string", "maxLength": 600 },
+        "targetGameId": { "type": "string", "maxLength": 128 },
+        "version": { "type": "string", "maxLength": 32 },
+        "message": { "type": "string", "maxLength": 400 },
+        "enabled": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt", "updatedBy"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Public announcement for new games and updates.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "type": { "type": "string", "enum": ["new_game", "update", "event"] },
+        "gameId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "type", "createdBy", "createdAt"]
+    },
+    "AdminDoc": {
+      "title": "AdminDoc",
+      "description": "Marker document granting admin role.",
+      "type": "object",
+      "properties": {
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminDoc" }, "description": "Admin role grants." },
+    "/games/{gameId}": { "schema": { "$ref": "#/entities/Game" }, "description": "Live game catalog." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/AppSetting" }, "description": "Hero banner and update notice settings." },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "New game and app update notifications." },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserPublic" }, "description": "Public player profiles (no PII)." },
+    "/userPrivate/{uid}": { "schema": { "$ref": "#/entities/UserPrivate" }, "description": "Owner-isolated email PII." },
+    "/users/{uid}/collection/{gameId}": { "schema": { "$ref": "#/entities/CollectionEntry" }, "description": "Player's saved and installed games." },
+    "/users/{uid}/friends/{friendUid}": { "schema": { "$ref": "#/entities/FriendEntry" }, "description": "Player's confirmed friend list." },
+    "/users/{uid}/blocks/{blockedUid}": { "schema": { "$ref": "#/entities/BlockEntry" }, "description": "Player's blocked users." },
+    "/friendRequests/{requestId}": { "schema": { "$ref": "#/entities/FriendRequest" }, "description": "Direct friend requests between players." },
+    "/chats/{chatId}": { "schema": { "$ref": "#/entities/ChatThread" }, "description": "Direct chat threads." },
+    "/chats/{chatId}/messages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Messages inside a direct chat thread." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Moderation reports." }
+  }
+}
