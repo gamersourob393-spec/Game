@@ -1,0 +1,11 @@
+{
+  "appId": "com.nexusplay.app",
+  "appName": "Nexus Play",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#03192e"
+  }
+}

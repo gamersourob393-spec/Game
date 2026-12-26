@@ -18,6 +18,7 @@ import {
   UpdateNoticeSetting,
 } from '../lib/types';
 import { GameArtwork } from './GameArtwork';
+import { PWAInstallBanner } from './PWAInstallButton';
 
 interface HomeViewProps {
   games: GameItem[];
@@ -149,6 +150,9 @@ export function HomeView({
           </button>
         ))}
       </div>
+
+      {/* Add to Home Screen Banner */}
+      <PWAInstallBanner />
 
       {/* Live App Update Notice (when enabled from Admin Panel) */}
       {updateNotice.enabled && (

@@ -62,6 +62,7 @@ import { ProfileView } from './components/ProfileView';
 import { AuthModal } from './components/AuthModal';
 import { GameDetailModal } from './components/GameDetailModal';
 import { AdminPanel } from './components/AdminPanel';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 
 function NexusPlayApp() {
   const [activeTab, setActiveTab] = useState<TabKey>('home');
@@ -963,7 +964,8 @@ function NexusPlayApp() {
               </div>
             </div>
 
-            <div>
+            <div className="space-y-2.5">
+              <PWAInstallButton fullWidth />
               {authUser ? (
                 <button
                   type="button"
@@ -1057,6 +1059,8 @@ function NexusPlayApp() {
         onToggleBlockUser={handleToggleBlockUser}
         onResolveReport={handleResolveReport}
       />
+
+      <OfflineIndicator />
 
       {/* Toast Feedback */}
       {toast && (
